@@ -9,7 +9,6 @@
         "salt": "XPq2dGH0meMjIr4DJ"
     },
     "badge": {
-        "@context": "https://w3id.org/openbadges/v2",
         "type": "BadgeClass",
         "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/dell-technologies-technical-customer-support-specialist/badge-class.json",
         "name": "Dell Technologies Technical Customer Support Specialist",

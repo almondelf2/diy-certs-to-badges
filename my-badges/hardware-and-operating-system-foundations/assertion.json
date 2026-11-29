@@ -9,7 +9,6 @@
         "salt": "9PlDU2QU5zKR3cQfM"
     },
     "badge": {
-        "@context": "https://w3id.org/openbadges/v2",
         "type": "BadgeClass",
         "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/hardware-and-operating-system-foundations/badge-class.json",
         "name": "Hardware and Operating System Foundations",

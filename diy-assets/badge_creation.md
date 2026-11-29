@@ -240,7 +240,8 @@ echo "identity: sha256$HASH"
 The `assertion.json` records that a specific recipient earned the badge.
 
 > **Crucial for Credly Import:**  
-> When uploading an assertion to Credly, Credly's web importer inspects the badge title, criteria, graphic, and issuer immediately to generate the import preview dialog. Therefore, the `badge` object should be **self-contained (embedded)** directly within the assertion.
+> 1. When uploading an assertion to Credly, Credly's web importer inspects the badge title, criteria, graphic, and issuer immediately to generate the import preview dialog. Therefore, the `badge` object should be **self-contained (embedded)** directly within the assertion.
+> 2. **Never include `@context` inside the embedded `badge` object!** While standalone `badge-class.json` files require `"@context": "https://w3id.org/openbadges/v2"`, the `@context` declared at the root of `assertion.json` automatically scopes the entire document. Re-declaring `@context` inside the nested `badge` object violates the Open Badges 2.0 schema for `BadgeClass` (`additionalProperties: false`) and will cause Credly's validator to fail with an immediate processing error.
 
 ### Schema & Properties:
 | Property | Type | Requirement | Description |
@@ -358,6 +359,8 @@ The `assertion.json` records that a specific recipient earned the badge.
   ```
 * **Cause B: Non-Embedded Badge.**  
   If `badge` is merely an external URL string, Credly’s frontend cannot render the upload preview modal and crashes. Embed the full `BadgeClass` inside `assertion.json`.
+* **Cause C: Redundant `@context` in Embedded `BadgeClass`.**  
+  If your embedded `"badge": { ... }` object inside `assertion.json` contains `"@context": "https://w3id.org/openbadges/v2"`, Credly's parser will fail schema validation. Ensure `@context` is declared **strictly once** at the root of `assertion.json` and omitted from the inner `badge` object.
 
 ### 2. Error: Badge marked *"Unverified"* or recipient mismatch
 * Credly calculates `sha256(your_credly_email + salt)`.

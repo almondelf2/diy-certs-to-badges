@@ -9,7 +9,6 @@
         "salt": "meP3NvERtny0u2en8"
     },
     "badge": {
-        "@context": "https://w3id.org/openbadges/v2",
         "type": "BadgeClass",
         "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/uiux-design-fundamentals-prototyping-with-generative-ai/badge-class.json",
         "name": "UI/UX Design Fundamentals & Prototyping with Generative AI",

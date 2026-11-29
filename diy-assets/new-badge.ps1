@@ -102,7 +102,7 @@ $identity = "sha256$" + $hex
 
 $nowIso = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddT00:00:00Z")
 
-# 2. Build BadgeClass Object
+# 2. Build BadgeClass Object (Standalone document requires @context)
 $badgeClassObj = [ordered]@{
     "@context" = "https://w3id.org/openbadges/v2"
     type = "BadgeClass"
@@ -123,7 +123,27 @@ $badgeClassObj = [ordered]@{
     tags = $Tags
 }
 
-# 3. Build Evidence array
+# 3. Build Embedded BadgeClass Object for Assertion (MUST omit @context to prevent Credly import validation failure)
+$embeddedBadgeObj = [ordered]@{
+    type = "BadgeClass"
+    id = "https://$Username.github.io/diy-certs-to-badges/my-badges/$Slug/badge-class.json"
+    name = $Name
+    description = $Description
+    image = "https://$Username.github.io/diy-certs-to-badges/my-badges/$Slug/badge.svg"
+    criteria = [ordered]@{
+        narrative = "Successfully completed all curriculum, assignments, and requirements for $Name."
+    }
+    issuer = [ordered]@{
+        id = "https://$Username.github.io/diy-certs-to-badges/my-badges/issuer.json"
+        type = "Profile"
+        name = $IssuerName
+        url = "https://$Username.github.io"
+        email = "no-reply@$Username.github.io"
+    }
+    tags = $Tags
+}
+
+# 4. Build Evidence array
 $evidenceArray = @()
 if ($EvidenceUrl) {
     $evidenceArray += [ordered]@{
@@ -133,7 +153,7 @@ if ($EvidenceUrl) {
     }
 }
 
-# 4. Build Self-Contained Assertion Object
+# 5. Build Self-Contained Assertion Object
 $assertionObj = [ordered]@{
     "@context" = "https://w3id.org/openbadges/v2"
     type = "Assertion"
@@ -144,7 +164,7 @@ $assertionObj = [ordered]@{
         identity = $identity
         salt = $salt
     }
-    badge = $badgeClassObj
+    badge = $embeddedBadgeObj
     issuedOn = $nowIso
     evidence = $evidenceArray
     verification = [ordered]@{
@@ -152,7 +172,7 @@ $assertionObj = [ordered]@{
     }
 }
 
-# 5. Write JSON files using strict UTF-8 without BOM
+# 6. Write JSON files using strict UTF-8 without BOM
 $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 
 $badgeClassPath = Join-Path $targetFolder "badge-class.json"

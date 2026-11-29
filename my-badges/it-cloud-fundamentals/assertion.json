@@ -9,7 +9,6 @@
         "salt": "c3rWiF1woV92uIdSZ"
     },
     "badge": {
-        "@context": "https://w3id.org/openbadges/v2",
         "type": "BadgeClass",
         "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/it-cloud-fundamentals/badge-class.json",
         "name": "Information Technology (IT) and Cloud Fundamentals",

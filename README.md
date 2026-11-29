@@ -70,6 +70,7 @@ Under the hood, Open Badges 2.0 uses **Linked Data (JSON-LD)**. To import an out
 ### Key Technical Standards Enforced Here:
 * **Privacy-Preserving Recipient Hashing:** Recipient emails are never stored in plaintext. They are protected using `sha256(lowercase_email + salt)` so Credly can confirm your account ownership without exposing your email to web scrapers.
 * **Self-Contained Assertions:** The `BadgeClass` is embedded directly into `assertion.json` to ensure Credly's web importer can render the preview modal and import skills without external dependency timeouts.
+* **Strict JSON-LD Context Scoping:** `@context` is declared strictly once at the root document level of `assertion.json`. Embedded `BadgeClass` definitions omit nested `@context` declarations to adhere to 1EdTech schema specifications and prevent Credly import parser rejection.
 * **Strict UTF-8 (No BOM):** Files are formatted strictly as RFC 8259-compliant UTF-8 (no invisible Byte Order Marks) to prevent Credly server-side parser crashes.
 * **Public HTTPS Hosting:** Hosted via GitHub Pages with CORS headers, ensuring verification endpoints resolve with `200 OK`.
 
