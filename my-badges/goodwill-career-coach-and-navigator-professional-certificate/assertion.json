@@ -1,0 +1,57 @@
+{
+    "@context": "https://w3id.org/openbadges/v2",
+    "type": "Assertion",
+    "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/goodwill-career-coach-and-navigator-professional-certificate/assertion.json",
+    "recipient": {
+        "type": "email",
+        "hashed": true,
+        "identity": "sha256$63e5857e58083b5bf38416870e43d7c0ca7fae134fac68aa2c10c2dfe3706564",
+        "salt": "4BTduDP4OYUbEbeIn"
+    },
+    "badge": {
+        "type": "BadgeClass",
+        "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/goodwill-career-coach-and-navigator-professional-certificate/badge-class.json",
+        "name": "Goodwill Career Coach and Navigator Professional Certificate",
+        "description": "Four-course professional certificate developed by Goodwill Industries International on Coursera (69 hours). Covers foundational career coaching and navigation concepts, client intake and skill gap analysis, Career Service Plans, coaching agreements, diversity and inclusion, ethical standards, and leveraging community resources and talent pipelines to support job seekers.",
+        "image": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/goodwill-career-coach-and-navigator-professional-certificate/badge.svg",
+        "criteria": {
+            "narrative": "Completed all four courses in the Goodwill Career Coach and Navigator Professional Certificate on Coursera: (1) Foundations of Career Navigating and Coaching, (2) Client Intake, Assessments, Skill Analysis and Planning, (3) Supporting Clients, and (4) Career Support Community and Resources. Accredited by the International Coaching Federation (ICF)."
+        },
+        "issuer": {
+            "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/issuer.json",
+            "type": "Profile",
+            "name": "Chelf",
+            "url": "https://almondelf2.github.io",
+            "email": "no-reply@almondelf2.github.io"
+        },
+        "tags": [
+            "Career Coaching",
+            "Career Navigation",
+            "Communication",
+            "Coaching",
+            "Empathy",
+            "Gap Analysis",
+            "Relationship Management",
+            "Ethical Standards And Conduct",
+            "Interviewing Skills",
+            "Diversity and Inclusion",
+            "Goal Setting",
+            "Talent Pipelining",
+            "Professional Networking",
+            "Constructive Feedback",
+            "Accountability",
+            "Goodwill Industries International"
+        ]
+    },
+    "issuedOn": "2026-12-03T00:00:00Z",
+    "evidence": [
+        {
+            "type": "Evidence",
+            "id": "https://www.coursera.org/account/accomplishments/professional-cert/0BO4N0Q88MQU",
+            "description": "Original course completion certificate"
+        }
+    ],
+    "verification": {
+        "type": "HostedBadge"
+    }
+}

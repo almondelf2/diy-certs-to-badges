@@ -1,0 +1,34 @@
+{
+    "@context": "https://w3id.org/openbadges/v2",
+    "type": "BadgeClass",
+    "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/goodwill-digital-navigator-certificate-specialization/badge-class.json",
+    "name": "Goodwill Digital Navigator Certificate Specialization",
+    "description": "Three-course specialization developed by Goodwill Industries International and World Education on Coursera (25 hours). Covers understanding the digital divide, digital navigation interventions, cultural competency, customer service, needs assessment, and building community asset maps to equip learners and job seekers with essential digital skills and connectivity.",
+    "image": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/goodwill-digital-navigator-certificate-specialization/badge.svg",
+    "criteria": {
+        "narrative": "Completed all three courses in the Goodwill Digital Navigator Certificate Specialization on Coursera: (1) The Digital Divide, (2) The New Digital Workplace, and (3) Building Your Community Resources. Approved by the International Coaching Federation (ICF) for 15 continuing coach education hours."
+    },
+    "issuer": {
+        "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/issuer.json",
+        "type": "Profile",
+        "name": "Chelf",
+        "url": "https://almondelf2.github.io",
+        "email": "no-reply@almondelf2.github.io"
+    },
+    "tags": [
+        "Digital Literacy",
+        "Workforce Development",
+        "Needs Assessment",
+        "End User Training and Support",
+        "Training Programs",
+        "Curriculum Planning",
+        "Intercultural Competence",
+        "Relationship Building",
+        "Active Listening",
+        "Planning",
+        "Ethical Standards And Conduct",
+        "Automation",
+        "Goodwill Industries International",
+        "World Education"
+    ]
+}
