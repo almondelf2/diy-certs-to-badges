@@ -362,10 +362,20 @@ The `assertion.json` records that a specific recipient earned the badge.
 * **Cause C: Redundant `@context` in Embedded `BadgeClass`.**  
   If your embedded `"badge": { ... }` object inside `assertion.json` contains `"@context": "https://w3id.org/openbadges/v2"`, Credly's parser will fail schema validation. Ensure `@context` is declared **strictly once** at the root of `assertion.json` and omitted from the inner `badge` object.
 
-### 2. Error: Badge marked *"Unverified"* or recipient mismatch
-* Credly calculates `sha256(your_credly_email + salt)`.
-* Ensure that the email used during Step 4 exactly matches an email confirmed under **Credly > Settings > Account**.
-* Ensure the email was lowercased before hashing and that no extra spaces, `email:` prefixes, or colons were included.
+### 2. Understanding and Fixing Badges Marked *"Unverified"*
+When an imported badge appears in your **Other** wallet with an **Unverified** pill (*"Credly couldn’t automatically verify this badge. The badge may be valid, but we couldn't confirm ownership. You can verify it manually using the link provided."*), Credly's backend set `verification_status.verified = false`. There are two distinct causes:
+
+* **Cause A: Email Hash or Hosting Mismatch (Fixable Locally).**
+  * Credly calculates `sha256(your_credly_email + salt)`.
+  * Ensure that the email used during Step 4 exactly matches a **confirmed** email under **Credly > Settings > Account**.
+  * Ensure the email was lowercased before hashing and that no extra spaces, `email:` prefixes, or colons were included.
+  * Ensure `id`, `badge.id`, and `issuer.id` resolve publicly over HTTPS with `200 OK`.
+
+* **Cause B: Credly Backend Automated Verification Default (Even When Files Are 100% Valid).**
+  * The *"we couldn't confirm ownership"* message is static UI boilerplate displayed whenever `verification_status.verified` is `false`—it does **not** automatically mean your hash or JSON is wrong.
+  * Even when two badges share identical Open Badges 2.0 structure, valid salted SHA-256 hashes, and `200 OK` GitHub Pages URLs, Credly's backend worker can intermittently mark imported badges `Unverified` (via either `.json` file upload or **Badge Web Address** URL import).
+  * **Impact:** Your badge still displays publicly with full artwork, criteria, Pearson-mapped skills, and the clickable **Credential URL** so employers can verify the underlying certificate directly.
+  * **Fix:** If your hash and endpoints are verified valid and the badge remains `Unverified`, submit a request at [Credly Support](https://support.credly.com/hc/en-us/requests/new) (**Topic:** `Badge update`) with your confirmed Credly email, badge titles, and original certificate evidence URLs asking Credly Support to trigger a backend re-verification.
 
 ### 3. Error: 404 Not Found on HostedBadge Verification
 * Verify your GitHub Pages settings (**Settings > Pages**).

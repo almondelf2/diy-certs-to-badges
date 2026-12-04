@@ -76,6 +76,14 @@ Under the hood, Open Badges 2.0 uses **Linked Data (JSON-LD)**. To import an out
 * **Strict UTF-8 (No BOM):** Files are formatted strictly as RFC 8259-compliant UTF-8 (no invisible Byte Order Marks) to prevent Credly server-side parser crashes.
 * **Public HTTPS Hosting:** Hosted via GitHub Pages with CORS headers, ensuring verification endpoints resolve with `200 OK`.
 
+### Understanding "Verified" vs. "Unverified" Status on Credly
+When you import outside badges into Credly's **Other** tab, Credly's backend evaluates `verification_status.verified` (`true` or `false`):
+* **Verified:** Credly's automated backend verification succeeded and confirmed the Open Badges 2.0 assertion against your confirmed account email.
+* **Unverified:** Credly displays the fallback notice *"Credly couldn’t automatically verify this badge. The badge may be valid, but we couldn't confirm ownership. You can verify it manually using the link provided."*
+  * **Important:** Even when your `assertion.json`, salted SHA-256 hash, and GitHub Pages endpoints are 100% valid, Credly's automated verification worker can intermittently default imported badges to `Unverified` (whether uploaded as a `.json` file or imported via URL).
+  * An `Unverified` tag does **not** block your badge from being public, mapping Pearson skills, or linking to your original certificate via **Credential URL**.
+  * If valid Open Badges 2.0 credentials remain `Unverified`, you can submit a **Badge update** ticket to [Credly Support](https://support.credly.com/hc/en-us/requests/new) with your certificate evidence URLs to request a backend re-verification (see [badge_creation.md](diy-assets/badge_creation.md#2-understanding-and-fixing-badges-marked-unverified) for details).
+
 ---
 
 ## 🚀 How to Create Your Own Badges
