@@ -44,6 +44,7 @@ Each badge directory contains the self-contained assertion (`assertion.json`), p
 | **[UI/UX Design with GenAI](my-badges/uiux-design-fundamentals-prototyping-with-generative-ai/)** | SkillUp & Coursera | UI/UX Design, Figma Prototyping, Generative AI, Usability Testing, Wireframing |
 | **[Goodwill Digital Navigator](my-badges/goodwill-digital-navigator-certificate-specialization/)** | Goodwill & Coursera | Digital Literacy, Workforce Development, Needs Assessment, Community Asset Mapping |
 | **[Goodwill Career Coach & Navigator](my-badges/goodwill-career-coach-and-navigator-professional-certificate/)** | Goodwill & Coursera | Career Coaching, Gap Analysis, Interviewing Skills, Talent Pipelining, DEI |
+| **[Psychology of Trauma, Anxiety & Stress](my-badges/psychology-of-disorders-related-to-trauma-anxiety-stress-specialization/)** | APA & Coursera | Clinical Psychology, Mental Health, Psychological Evaluations, Resilience, Cultural Diversity |
 
 ---
 
