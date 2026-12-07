@@ -1,0 +1,56 @@
+{
+    "@context": "https://w3id.org/openbadges/v2",
+    "type": "Assertion",
+    "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/psychology-of-disorders-related-to-trauma-anxiety-stress-specialization/assertion.json",
+    "recipient": {
+        "type": "email",
+        "hashed": true,
+        "identity": "sha256$3979b08017b30d644c5ffb29b5fcc02ee32b92aa97a4a760191d12d568c00590",
+        "salt": "gWlk8Pz0XJaHIbfGV"
+    },
+    "badge": {
+        "type": "BadgeClass",
+        "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/psychology-of-disorders-related-to-trauma-anxiety-stress-specialization/badge-class.json",
+        "name": "Psychology of Disorders Related to Trauma, Anxiety, & Stress Specialization",
+        "description": "Three-course specialization developed by the American Psychological Association (APA) on Coursera (35 hours). Provides a scientific and comprehensive understanding of psychopathology across trauma-related disorders, anxiety disorders, and stress management, covering diagnostic criteria, prevalence, contributing factors, cultural influences, physiological and psychological effects of stress, and evidence-based treatments.",
+        "image": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/psychology-of-disorders-related-to-trauma-anxiety-stress-specialization/badge.svg",
+        "criteria": {
+            "narrative": "Completed all three courses in the Psychology of Disorders Related to Trauma, Anxiety, & Stress Specialization by the American Psychological Association on Coursera: (1) Disorders Related To Trauma, (2) Anxiety and Related Disorders, and (3) Less Stress, Better Health."
+        },
+        "issuer": {
+            "id": "https://almondelf2.github.io/diy-certs-to-badges/my-badges/issuer.json",
+            "type": "Profile",
+            "name": "Chelf",
+            "url": "https://almondelf2.github.io",
+            "email": "no-reply@almondelf2.github.io"
+        },
+        "tags": [
+            "Psychological Evaluations",
+            "Health Assessment",
+            "Health And Wellness Coaching",
+            "Resilience",
+            "Patient Evaluation",
+            "Clinical Psychology",
+            "Mental Health",
+            "Mental and Behavioral Health Specialties",
+            "Psychology",
+            "Mental Health Diseases and Disorders",
+            "Behavioral Health",
+            "Mental Health Therapies",
+            "Psychiatry",
+            "Cultural Diversity",
+            "American Psychological Association"
+        ]
+    },
+    "issuedOn": "2026-12-07T00:00:00Z",
+    "evidence": [
+        {
+            "type": "Evidence",
+            "id": "https://www.coursera.org/account/accomplishments/specialization/A4BLM7JW781T",
+            "description": "Original course completion certificate"
+        }
+    ],
+    "verification": {
+        "type": "HostedBadge"
+    }
+}
